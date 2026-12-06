@@ -311,7 +311,7 @@ function toast(msg,kind){
   var t=$('#toast'); t.textContent=msg; t.className='toast on '+(kind||'');
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.className='toast '+(kind||'')},3400);
 }
-function badge(on){var b=$('#demoBadge'); if(on)b.classList.add('on'); else b.classList.remove('on')}
+function badge(on){var b=$('#demoBadge'); if(b) b.classList.add('on')} /* demo badge stays on for every academy until launch */
 
 /* ---------- session helpers ---------- */
 function sessionState(s,now){
