@@ -184,6 +184,7 @@ td.name{font-weight:700}
 
 /* ---------- parent ---------- */
 .parent-wrap{max-width:640px;margin:0 auto;padding:34px 18px 60px}
+@media (min-width:960px){.parent-wrap{max-width:1120px}.p-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:start}.p-grid .p-hero{margin-bottom:0}}
 .p-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .p-hero{padding:24px;margin-bottom:16px}
 .p-hero .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -198,6 +199,12 @@ td.name{font-weight:700}
 .hist{display:flex;flex-direction:column;gap:8px}
 .hist .h{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:13px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
 .hist .h .d{font-size:13.5px;font-weight:600}
+.subs-cards{display:none}
+.sub-card{background:rgba(255,255,255,.72);border:1px solid var(--stroke);border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.sub-card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.sub-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.sub-row span:first-child{color:var(--muted);font-weight:700}
+@media (max-width:640px){.subs-table{display:none}.subs-cards{display:block}}
 .cal-head{font-weight:800;margin-bottom:10px;font-size:15px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-dow div{font-size:11.5px;color:var(--muted);font-weight:700;text-align:center;padding-bottom:4px}
@@ -686,13 +693,24 @@ function ownerView(profile,view){
       });
       var total=subs.reduce(function(a,x){return a+Number(x.amount||0)},0);
       var paid=subs.reduce(function(a,x){return a+Number(x.paid||0)},0);
+      var cards=Object.keys(plans).map(function(k){
+        var p=plans[k];
+        var active = !p.ends || new Date(p.ends) >= now0;
+        return '<div class="sub-card"><div class="sub-card-h"><b>'+esc(p.plan)+'</b><span class="pill '+(active?'present':'closed')+'">'+(active?'سارية':'منتهية')+'</span></div>'+
+          '<div class="sub-row"><span>السعر</span><span class="num" dir="ltr">'+Number(p.amount).toLocaleString('en-US')+' ج.م</span></div>'+
+          '<div class="sub-row"><span>المشتركين</span><span class="num" dir="ltr">'+p.n+'</span></div>'+
+          '<div class="sub-row"><span>البداية</span><span class="num" dir="ltr">'+esc(p.starts||'—')+'</span></div>'+
+          '<div class="sub-row"><span>النهاية</span><span class="num" dir="ltr">'+esc(p.ends||'—')+'</span></div>'+
+        '</div>';
+      }).join('');
       body='<div class="stats">'+
           stat('الاشتراكات',subs.length,'',ICON.card)+
           stat('الباقات',Object.keys(plans).length,'',ICON.batch)+
           stat('الإجمالي','<span style="font-size:22px">'+total.toLocaleString('en-US')+'</span><small> ج.م</small>','',ICON.chart)+
           stat('المحصّل','<span style="font-size:22px">'+paid.toLocaleString('en-US')+'</span><small> ج.م</small>','green',ICON.check)+
         '</div>'+
-        '<div class="card glass">'+tableHTML(['الباقة','السعر','المشتركين','البداية','النهاية','الحالة'],rows,'لا توجد اشتراكات')+'</div>';
+        '<div class="card glass subs-table">'+tableHTML(['الباقة','السعر','المشتركين','البداية','النهاية','الحالة'],rows,'لا توجد اشتراكات')+'</div>'+
+        '<div class="subs-cards">'+(cards||'<div class="empty">لا توجد اشتراكات</div>')+'</div>';
     }
 
     if(view==='settings'){
@@ -931,6 +949,15 @@ function renderParent(token){
         var cls= st==='present'?'present': st==='late'?'late': st==='absent'?'absent': st==='upcoming'?'upcoming':'';
         cells+='<div class="cal-cell'+(st?' has':'')+'"><span class="num">'+d+'</span>'+(st?'<span class="cal-dot '+cls+'"></span>':'')+'</div>';
       }
+      var sb0=(r.data&&r.data.subscription)||null;
+      var bb=$('#balBox');
+      if(bb && sb0){
+        var used=Number(sb0.used_sessions||0), tot=Number(sb0.total_sessions||0);
+        var left=tot-used, owe=Math.max(0,Number(sb0.amount||0)-Number(sb0.paid||0));
+        bb.innerHTML='<div><div class="k">الحصص</div><div class="v num" dir="ltr">'+used+' / '+tot+'</div></div>'+
+          '<div><div class="k">المتبقي</div><div class="v num" dir="ltr">'+left+' حصة</div></div>'+
+          '<div><div class="k">متبقي السداد</div><div class="v num" dir="ltr">'+owe.toLocaleString('en-US')+' ج.م</div></div>';
+      }
       box.innerHTML='<div class="cal-head">'+MONTHS[m-1]+' '+y+'</div>'+
         '<div class="cal-grid cal-dow">'+['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].map(function(x){return '<div>'+x+'</div>'}).join('')+'</div>'+
         '<div class="cal-grid">'+cells+'</div>'+
@@ -939,7 +966,7 @@ function renderParent(token){
     $('#app').innerHTML=
       '<div class="parent-wrap">'+
         '<div class="p-head"><div class="brand" style="margin:0">'+LOGO+'<div><b>BE SMART</b><small>بي سمارت</small></div></div></div>'+
-        '<div class="p-hero card glass">'+
+        '<div class="p-grid"><div class="p-hero card glass">'+
           '<div class="row">'+
             '<div><div class="small muted">بوابة ولي الأمر</div><div class="big">'+esc(d.name)+'</div>'+
               '<div class="small muted">'+esc(d.academy)+' · '+esc(d.branch)+'</div></div>'+
@@ -950,8 +977,9 @@ function renderParent(token){
             '<div><div class="k">الحصة القادمة</div><div class="v num">'+(d.next_session?esc(dateStr(d.next_session))+' · '+timeStr(d.next_session):'—')+'</div></div>'+
             '<div><div class="k">حالة اليوم</div><div class="v"><span class="pill '+todayCls+'">'+todayAr+'</span></div></div>'+
           '</div>'+
+          '<div id="balBox" class="kv" style="grid-template-columns:1fr 1fr 1fr;margin-top:10px"></div>'+
         '</div>'+
-        '<div class="card glass" style="margin-bottom:16px"><div class="section-head"><h2>تقويم الشهر</h2></div><div id="calBox">'+calHTML+'</div></div>'+
+        '</div><div class="card glass" style="margin-bottom:16px"><div class="section-head"><h2>تقويم الشهر</h2></div><div id="calBox">'+calHTML+'</div></div>'+
         '<div class="card glass">'+
           '<div class="section-head"><h2>سجل الحضور</h2><span class="small muted num">'+present+' حضور · '+late+' تأخر · '+(hist.length-present-late)+' غياب</span></div>'+
           '<div class="hist">'+histHTML+'</div>'+
