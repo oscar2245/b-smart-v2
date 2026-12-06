@@ -198,6 +198,16 @@ td.name{font-weight:700}
 .hist{display:flex;flex-direction:column;gap:8px}
 .hist .h{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:13px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
 .hist .h .d{font-size:13.5px;font-weight:600}
+.cal-head{font-weight:800;margin-bottom:10px;font-size:15px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow div{font-size:11.5px;color:var(--muted);font-weight:700;text-align:center;padding-bottom:4px}
+.cal-cell{position:relative;aspect-ratio:1/1;border-radius:11px;background:rgba(255,255,255,.55);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.cal-cell.has{background:rgba(79,70,229,.06);border-color:rgba(79,70,229,.18)}
+.cal-dot{position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;display:inline-block}
+.cal-dot.present{background:#16A34A}.cal-dot.late{background:#D97706}.cal-dot.absent{background:#DC2626}.cal-dot.upcoming{background:#4F46E5}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.cal-legend span{display:flex;align-items:center;gap:6px}
+.cal-legend .cal-dot{position:static}
 .demo-line{margin-top:16px;text-align:center;font-size:12px;color:#6C6B86;background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.14);border-radius:13px;padding:10px 14px}
 
 @media (max-width:1080px){.grid2,.trainer-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
@@ -426,10 +436,11 @@ function loadAll(profile){
     sb.from('attendance').select('session_id,trainee_id,status,scanned_at').order('scanned_at',{ascending:false}).limit(1500),
     sb.from('profiles').select('user_id,full_name,role'),
     sb.from('trainer_rates').select('trainer_id,mode,rate'),
+    sb.from('subscriptions').select('id,trainee_id,plan,total_sessions,used_sessions,amount,paid,starts_on,ends_on'),
     loadAcademy(profile.academy_id)
   ]).then(function(r){
     window.__CACHE={branches:r[0].data||[],groups:r[1].data||[],trainees:r[2].data||[],sessions:r[3].data||[],
-      attendance:r[4].data||[],staff:r[5].data||[],rates:r[6].data||[],academy:r[7]||{}};
+      attendance:r[4].data||[],staff:r[5].data||[],rates:r[6].data||[],subs:r[7].data||[],academy:r[8]||{}};
     return window.__CACHE;
   });
 }
@@ -658,8 +669,30 @@ function ownerView(profile,view){
 
     if(view==='subscriptions'){
       title='الاشتراكات';
-      body='<div class="card glass"><div class="section-head"><h2>الاشتراكات</h2><span class="pill upcoming">قريبًا</span></div>'+
-        '<div class="small muted" style="line-height:1.9">هنا هتظهر باقات الاشتراك لكل متدرب: النوع (شهري / 8 حصص / 12 حصة)، المدفوع والمتبقي، وتاريخ التجديد. الداتابيز فيها جدول مستحقات المدربين بس، فمحتاج أضيف جدول الاشتراكات قبل ما الشاشة دي تشتغل ببيانات حقيقية.</div></div>';
+      var subs=D.subs||[];
+      var plans={};
+      subs.forEach(function(x){
+        var k=x.plan+'|'+x.amount+'|'+x.starts_on+'|'+x.ends_on;
+        plans[k]=plans[k]||{plan:x.plan,amount:x.amount,starts:x.starts_on,ends:x.ends_on,n:0,paid:0};
+        plans[k].n++; plans[k].paid+=Number(x.paid||0);
+      });
+      var now0=new Date();
+      var rows=Object.keys(plans).map(function(k){
+        var p=plans[k];
+        var active = !p.ends || new Date(p.ends) >= now0;
+        return '<tr><td class="name">'+esc(p.plan)+'</td><td class="num" dir="ltr">'+Number(p.amount).toLocaleString('en-US')+' ج.م</td>'+
+          '<td class="num" dir="ltr">'+p.n+'</td><td class="num" dir="ltr">'+esc(p.starts||'—')+'</td><td class="num" dir="ltr">'+esc(p.ends||'—')+'</td>'+
+          '<td><span class="pill '+(active?'present':'closed')+'">'+(active?'سارية':'منتهية')+'</span></td></tr>';
+      });
+      var total=subs.reduce(function(a,x){return a+Number(x.amount||0)},0);
+      var paid=subs.reduce(function(a,x){return a+Number(x.paid||0)},0);
+      body='<div class="stats">'+
+          stat('الاشتراكات',subs.length,'',ICON.card)+
+          stat('الباقات',Object.keys(plans).length,'',ICON.batch)+
+          stat('الإجمالي','<span style="font-size:22px">'+total.toLocaleString('en-US')+'</span><small> ج.م</small>','',ICON.chart)+
+          stat('المحصّل','<span style="font-size:22px">'+paid.toLocaleString('en-US')+'</span><small> ج.م</small>','green',ICON.check)+
+        '</div>'+
+        '<div class="card glass">'+tableHTML(['الباقة','السعر','المشتركين','البداية','النهاية','الحالة'],rows,'لا توجد اشتراكات')+'</div>';
     }
 
     if(view==='settings'){
@@ -880,6 +913,29 @@ function renderParent(token){
       return '<div class="h"><div class="d">'+esc(dateStr(h.date))+'</div><span class="pill '+s+'">'+ar+'</span></div>';
     }).join('') : '<div class="empty">لا يوجد سجل سابق بعد</div>';
 
+    var calHTML='<div class="empty">جارٍ تحميل التقويم…</div>';
+    sb.rpc('parent_month',{p_token:token}).then(function(r){
+      var days=(r.data&&r.data.days)||[];
+      var box=$('#calBox'); if(!box) return;
+      if(!days.length){ box.innerHTML='<div class="empty">لا حصص هذا الشهر</div>'; return; }
+      var byDay={};
+      days.forEach(function(d){ var pp=cairoParts(d.date); if(pp){ byDay[pp.year+'-'+pad(pp.mon)+'-'+pad(pp.day)]=d.status; } });
+      var first=cairoParts(days[0].date);
+      var y=first.year,m=first.mon;
+      var startDow=new Date(Date.UTC(y,m-1,1)).getUTCDay();
+      var dim=new Date(Date.UTC(y,m,0)).getUTCDate();
+      var cells='';
+      for(var i=0;i<startDow;i++) cells+='<div></div>';
+      for(var d=1;d<=dim;d++){
+        var key=y+'-'+pad(m)+'-'+pad(d), st=byDay[key];
+        var cls= st==='present'?'present': st==='late'?'late': st==='absent'?'absent': st==='upcoming'?'upcoming':'';
+        cells+='<div class="cal-cell'+(st?' has':'')+'"><span class="num">'+d+'</span>'+(st?'<span class="cal-dot '+cls+'"></span>':'')+'</div>';
+      }
+      box.innerHTML='<div class="cal-head">'+MONTHS[m-1]+' '+y+'</div>'+
+        '<div class="cal-grid cal-dow">'+['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'].map(function(x){return '<div>'+x+'</div>'}).join('')+'</div>'+
+        '<div class="cal-grid">'+cells+'</div>'+
+        '<div class="cal-legend"><span><i class="cal-dot present"></i>حضر</span><span><i class="cal-dot late"></i>تأخر</span><span><i class="cal-dot absent"></i>غاب</span><span><i class="cal-dot upcoming"></i>قادمة</span></div>';
+    });
     $('#app').innerHTML=
       '<div class="parent-wrap">'+
         '<div class="p-head"><div class="brand" style="margin:0">'+LOGO+'<div><b>BE SMART</b><small>بي سمارت</small></div></div></div>'+
@@ -895,6 +951,7 @@ function renderParent(token){
             '<div><div class="k">حالة اليوم</div><div class="v"><span class="pill '+todayCls+'">'+todayAr+'</span></div></div>'+
           '</div>'+
         '</div>'+
+        '<div class="card glass" style="margin-bottom:16px"><div class="section-head"><h2>تقويم الشهر</h2></div><div id="calBox">'+calHTML+'</div></div>'+
         '<div class="card glass">'+
           '<div class="section-head"><h2>سجل الحضور</h2><span class="small muted num">'+present+' حضور · '+late+' تأخر · '+(hist.length-present-late)+' غياب</span></div>'+
           '<div class="hist">'+histHTML+'</div>'+
