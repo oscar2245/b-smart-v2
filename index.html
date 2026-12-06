@@ -211,7 +211,10 @@ td.name{font-weight:700}
 .sub-row span:first-child{color:var(--muted);font-weight:700}
 @media (max-width:640px){.subs-table{display:none}.subs-cards{display:block}
 .trainees-table th:nth-child(4),.trainees-table td:nth-child(4){display:none}
-.trainees-table td:nth-child(2){white-space:nowrap}}
+.trainees-table td:nth-child(2){white-space:nowrap}
+.att-table th:nth-child(5),.att-table td:nth-child(5){display:none}
+.att-table td:nth-child(4){white-space:nowrap}
+.att-table td:nth-child(2){white-space:nowrap}}
 .cal-head{font-weight:800;margin-bottom:10px;font-size:15px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-dow div{font-size:11.5px;color:var(--muted);font-weight:700;text-align:center;padding-bottom:4px}
@@ -719,7 +722,7 @@ function ownerView(profile,view){
         var a=(X.attByS[s.id]||[]), pr=a.filter(function(x){return x.status!=='absent'}).length, size=(X.roster[s.group_id]||[]).length;
         return '<tr><td class="name">'+esc(g.course_name||'—')+'</td><td class="num" dir="ltr">'+shortDate(s.starts_at)+' '+timeStr(s.starts_at)+'</td><td><span class="pill '+sessionState(s)+'">'+STATE_AR[sessionState(s)]+'</span></td><td class="num" dir="ltr">'+pr+' / '+size+'</td><td class="num" dir="ltr">'+(size?Math.round(pr/size*100):0)+'%</td></tr>';
       });
-      body='<div class="card glass"><div class="section-head"><h2>الحصص</h2><span class="small muted num" dir="ltr">'+pg.total+' · '+PER+' في الصفحة</span></div>'+tableHTML(['الدفعة','الحصة','الحالة','حضور','النسبة'],rows)+pagerHTML('attendance',pg)+'</div>';
+      body='<div class="card glass"><div class="section-head"><h2>الحصص</h2><span class="small muted num" dir="ltr">'+pg.total+' · '+PER+' في الصفحة</span></div>'+'<div class="att-table">'+tableHTML(['الدفعة','الحصة','الحالة','حضور','النسبة'],rows)+'</div>'+pagerHTML('attendance',pg)+'</div>';
     }
 
     if(view==='absences'){
