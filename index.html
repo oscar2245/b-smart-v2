@@ -37,7 +37,7 @@ a{color:var(--indigo-d);text-decoration:none}
   backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
   border:1px solid var(--stroke); border-radius:var(--r); box-shadow:var(--shadow);
 }
-.card{padding:22px}
+.card{padding:22px;min-width:0}
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.2px}
 h1{font-size:24px}
 h2{font-size:19px}
@@ -133,6 +133,8 @@ label.field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px;
 .stat.green .ico{background:rgba(22,163,74,.12);color:var(--green)}
 
 .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.grid2>*,.trainer-grid>*,.stats>*{min-width:0}
+.card,.glass{min-width:0}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 table{width:100%;border-collapse:separate;border-spacing:0}
 th{text-align:right;font-size:12px;font-weight:700;color:var(--muted);padding:0 12px 10px}
