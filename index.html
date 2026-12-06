@@ -99,22 +99,27 @@ label.field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px;
 .shell{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
 .sidebar{
   background:linear-gradient(178deg,#221F55 0%,#171534 100%);
-  color:#EAE9F7;padding:24px 18px;display:flex;flex-direction:column;gap:22px;
-  border-radius:0 0 0 26px;
+  color:#EAE9F7;padding:24px 16px 20px;display:flex;flex-direction:column;gap:18px;
+  border-radius:0 0 0 26px;overflow:hidden;min-width:0;
 }
 .sidebar .brand b{color:#fff}
 .sidebar .brand small{color:#A9A6CC}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav a{
-  display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:13px;
-  color:#C9C6E4;font-weight:600;font-size:14px;transition:.16s background,.16s color;
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  color:#C9C6E4;font-weight:600;font-size:13.5px;transition:.16s background,.16s color;
+  white-space:nowrap;min-width:0;
 }
 .nav a:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav a.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
 .nav a svg{width:19px;height:19px;opacity:.9}
 .nav .lbl{font-size:11px;letter-spacing:1.4px;color:#807DAA;font-weight:700;margin:14px 6px 4px}
-.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
-.who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:14px;width:100%;min-width:0}
+.side-foot .btn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#E7E5F6;box-shadow:none;font-size:13px;padding:10px 14px}
+.side-foot .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-width:0}
+.who>div{min-width:0;overflow:hidden}
+.who b,.who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .avatar{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:15px}
 .who b{display:block;font-size:13.5px;font-weight:700;color:#fff}
 .who small{display:block;font-size:11.5px;color:#A9A6CC}
@@ -198,12 +203,18 @@ td.name{font-weight:700}
 @media (max-width:1080px){.grid2,.trainer-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){
   .shell{grid-template-columns:1fr}
-  .sidebar{flex-direction:row;align-items:center;border-radius:0;padding:12px 14px;gap:14px;overflow:auto}
+  .sidebar{flex-direction:row;align-items:center;border-radius:0;padding:10px 12px;gap:10px;overflow:hidden}
   .sidebar .brand{display:none}
-  .sidebar .nav{flex-direction:row;gap:6px;overflow:auto}
+  .sidebar .nav{flex-direction:row;gap:6px;overflow-x:auto;flex:1;min-width:0;padding-bottom:2px;scrollbar-width:none}
+  .sidebar .nav::-webkit-scrollbar{display:none}
   .sidebar .nav .lbl{display:none}
-  .side-foot{margin:0;border:0;padding:0;display:flex;align-items:center;gap:10px}
+  .sidebar .nav a{font-size:12.5px;padding:8px 10px;gap:6px}
+  .sidebar .nav a svg{width:16px;height:16px}
+  .side-foot{margin:0;border:0;padding:0;display:flex;align-items:center;gap:8px;width:auto;flex:none}
   .who{margin:0}.who b,.who small{display:none}
+  .avatar{width:32px;height:32px;border-radius:10px;font-size:13px}
+  .side-foot .btn{padding:8px 10px}
+  .side-foot .btn span{display:none}
   .main{padding:18px 16px 40px}
   .kv{grid-template-columns:1fr 1fr}
   .stats{gap:12px}
@@ -240,7 +251,13 @@ var ICON = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
   scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg>',
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>',
-  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/></svg>'
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>',
+  batch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M8 15h4"/></svg>',
+  trainer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 8l9 4 9-4-9-4Z"/><path d="M7 10.5V16c0 1.5 2.2 2.6 5 2.6s5-1.1 5-2.6v-5.5"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.5" height="5" rx="1"/><rect x="13" y="8" width="3.5" height="9" rx="1"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>',
+  cog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.6 1z"/></svg>'
 };
 
 /* ---------- helpers ---------- */
@@ -361,14 +378,24 @@ function shell(profile,active,title,sub,bodyHTML,academy){
   var roleAr={owner:'مالك الأكاديمية',branch_manager:'مدير فرع',trainer:'مدرب'}[profile.role]||profile.role;
   var isTrainer=profile.role==='trainer';
   var nav='';
+  function item(key,href,label,icon){
+    return '<a href="'+href+'" class="'+(active===key?'active':'')+'">'+icon+label+'</a>';
+  }
   if(!isTrainer){
-    nav='<div class="lbl">الإدارة</div>'+
-      '<a href="#/dashboard" class="'+(active==='dashboard'?'active':'')+'">'+ICON.dash+'لوحة التحكم</a>'+
-      '<a href="#/scan" class="'+(active==='scan'?'active':'')+'">'+ICON.scan+'تسجيل الحضور</a>'+
-      (C.parentToken?'<a href="#/parent?token='+esc(C.parentToken)+'">'+ICON.link+'بوابة ولي الأمر</a>':'');
+    nav=item('dashboard','#/dashboard','الرئيسية',ICON.dash)+
+      item('branches','#/branches','الفروع',ICON.branch)+
+      item('courses','#/courses','الكورسات',ICON.group)+
+      item('batches','#/batches','الدفعات',ICON.batch)+
+      item('trainees','#/trainees','المتدربون',ICON.people)+
+      item('trainers','#/trainers','المدربون',ICON.trainer)+
+      item('attendance','#/attendance','الحضور',ICON.check)+
+      item('reports','#/reports','التقارير',ICON.chart)+
+      item('subscriptions','#/subscriptions','الاشتراكات',ICON.card)+
+      item('settings','#/settings','الإعدادات',ICON.cog)+
+      (C.parentToken?item('parent','#/parent?token='+esc(C.parentToken),'بوابة ولي الأمر',ICON.link):'');
   }else{
-    nav='<div class="lbl">المدرب</div>'+
-      '<a href="#/scan" class="'+(active==='scan'?'active':'')+'">'+ICON.scan+'تسجيل الحضور</a>';
+    nav=item('scan','#/scan','تسجيل الحضور',ICON.scan)+
+      item('absences','#/absences','سجل الغياب',ICON.bell);
   }
   $('#app').innerHTML =
     '<div class="shell">'+
@@ -377,7 +404,7 @@ function shell(profile,active,title,sub,bodyHTML,academy){
         '<nav class="nav">'+nav+'</nav>'+
         '<div class="side-foot">'+
           '<div class="who"><div class="avatar">'+esc(initial)+'</div><div><b>'+esc(name)+'</b><small>'+esc(roleAr)+'</small></div></div>'+
-          '<button class="btn ghost sm block" id="btnOut">'+ICON.out+'خروج</button>'+
+          '<button class="btn ghost sm block" id="btnOut">'+ICON.out+'<span>خروج</span></button>'+
         '</div>'+
       '</aside>'+
       '<main class="main">'+
@@ -389,77 +416,267 @@ function shell(profile,active,title,sub,bodyHTML,academy){
   $('#btnOut').addEventListener('click',signOut);
 }
 
-function renderDashboard(profile){
-  $('#app').innerHTML='<div class="login-wrap"><div class="card glass" style="text-align:center"><div class="muted">جارٍ تحميل لوحة التحكم…</div></div></div>';
-  loadAcademy(profile.academy_id).then(function(ac){
-    var qs=[
-      sb.from('branches').select('id,name'),
-      sb.from('groups').select('id,course_name,branch_id,trainer_id,schedule'),
-      sb.from('trainees').select('id,name,code,group_id'),
-      sb.from('sessions').select('id,group_id,starts_at,ends_at').order('starts_at',{ascending:false}).limit(80),
-      sb.from('profiles').select('user_id,full_name,role')
-    ];
-    Promise.all(qs).then(function(res){
-      var branches=res[0].data||[], groups=res[1].data||[], trainees=res[2].data||[],
-          sessions=res[3].data||[], staff=res[4].data||[];
-      var todaySessions=sessions.filter(function(s){return sameCairoDay(s.starts_at,new Date())});
-      var ids=todaySessions.map(function(s){return s.id});
-      var attP = ids.length? sb.from('attendance').select('session_id,trainee_id,status').in('session_id',ids) : Promise.resolve({data:[]});
-      attP.then(function(ar){
-        var att=ar.data||[];
-        var gById={},bById={},pById={};
-        groups.forEach(function(g){gById[g.id]=g});
-        branches.forEach(function(b){bById[b.id]=b});
-        staff.forEach(function(p){pById[p.user_id]=p});
-        var byGroup={};
-        trainees.forEach(function(t){byGroup[t.group_id]=(byGroup[t.group_id]||0)+1});
-        var attByS={};
-        att.forEach(function(a){ (attByS[a.session_id]=attByS[a.session_id]||[]).push(a) });
-        var expected=0,marked=0;
-        todaySessions.forEach(function(s){
-          var size=byGroup[s.group_id]||0;
-          if(sessionState(s)!=='upcoming'){ expected+=size; marked+=(attByS[s.id]||[]).length; }
-        });
-        var pct= expected? Math.round(marked/expected*100) : 0;
-        var rows = todaySessions.length? todaySessions.map(function(s){
-          var g=gById[s.group_id]||{}, b=bById[g.branch_id]||{}, tr=pById[g.trainer_id]||{};
-          var st=sessionState(s), c=(attByS[s.id]||[]).length, size=byGroup[s.group_id]||0;
-          return '<tr>'+
-            '<td class="name">'+esc(g.course_name||'—')+'</td>'+
-            '<td class="muted col-branch">'+esc(b.name||'—')+'</td>'+
-            '<td class="muted col-trainer">'+esc(tr.full_name||'—')+'</td>'+
-            '<td class="num" dir="ltr">'+timeStr(s.starts_at)+' – '+timeStr(s.ends_at)+'</td>'+
-            '<td><span class="pill '+st+'">'+STATE_AR[st]+'</span></td>'+
-            '<td class="num" dir="ltr">'+c+' / '+size+'</td>'+
-          '</tr>';
-        }).join('') : '<tr><td colspan="6" class="empty">لا توجد حصص اليوم</td></tr>';
-
-        var branchCards = branches.map(function(b){
-          var gs=groups.filter(function(g){return g.branch_id===b.id});
-          var trs=trainees.filter(function(t){return gs.some(function(g){return g.id===t.group_id})}).length;
-          return '<div class="att-row" style="background:rgba(255,255,255,.62)"><div><b>'+esc(b.name)+'</b>'+
-            '<div class="small muted">'+gs.length+' مجموعة · '+trs+' متدرب</div></div>'+
-            '<span class="pill upcoming">'+gs.length+'</span></div>';
-        }).join('');
-
-        var body=
-          '<div class="stats">'+
-            stat('الفروع',branches.length,'',ICON.branch)+
-            stat('المجموعات',groups.length,'',ICON.group)+
-            stat('المتدربين',trainees.length,'',ICON.people)+
-            stat('حضور اليوم',pct+'<small>%</small>','green',ICON.check)+
-          '</div>'+
-          '<div class="grid2">'+
-            '<div class="card glass"><div class="section-head"><h2>حصص اليوم</h2><span class="small muted num">'+todaySessions.length+' حصة</span></div>'+
-              '<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th class="col-branch">الفرع</th><th class="col-trainer">المدرب</th><th>الوقت</th><th>الحالة</th><th>الحضور</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-            '</div>'+
-            '<div class="card glass"><div class="section-head"><h2>الفروع</h2></div><div class="att-list" style="max-height:none">'+(branchCards||'<div class="empty">لا توجد فروع</div>')+'</div>'+
-              '<div class="small muted" style="margin-top:14px">الحضور يُسجّل عبر كود المتدرب أو QR، وغياب الحصص المنتهية يُحسب تلقائيًا.</div>'+
-            '</div>'+
-          '</div>';
-        shell(profile,'dashboard','لوحة التحكم',(ac.name||'الأكاديمية'),body,ac);
-      });
+function loadAll(profile){
+  if(window.__CACHE) return Promise.resolve(window.__CACHE);
+  return Promise.all([
+    sb.from('branches').select('id,name'),
+    sb.from('groups').select('id,course_name,branch_id,trainer_id,schedule'),
+    sb.from('trainees').select('id,name,code,phone,group_id'),
+    sb.from('sessions').select('id,group_id,starts_at,ends_at').order('starts_at',{ascending:false}).limit(240),
+    sb.from('attendance').select('session_id,trainee_id,status,scanned_at').order('scanned_at',{ascending:false}).limit(1500),
+    sb.from('profiles').select('user_id,full_name,role'),
+    sb.from('trainer_rates').select('trainer_id,mode,rate'),
+    loadAcademy(profile.academy_id)
+  ]).then(function(r){
+    window.__CACHE={branches:r[0].data||[],groups:r[1].data||[],trainees:r[2].data||[],sessions:r[3].data||[],
+      attendance:r[4].data||[],staff:r[5].data||[],rates:r[6].data||[],academy:r[7]||{}};
+    return window.__CACHE;
+  });
+}
+function idx(D){
+  var g={},b={},p={},t={},attByS={},roster={};
+  D.groups.forEach(function(x){g[x.id]=x});
+  D.branches.forEach(function(x){b[x.id]=x});
+  D.staff.forEach(function(x){p[x.user_id]=x});
+  D.trainees.forEach(function(x){t[x.id]=x;(roster[x.group_id]=roster[x.group_id]||[]).push(x)});
+  D.attendance.forEach(function(a){(attByS[a.session_id]=attByS[a.session_id]||[]).push(a)});
+  return {g:g,b:b,p:p,t:t,attByS:attByS,roster:roster};
+}
+function alertList(D,X){
+  var out=[];
+  D.sessions.filter(function(s){return sameCairoDay(s.starts_at,new Date())}).forEach(function(s){
+    if(sessionState(s)==='open' && (X.attByS[s.id]||[]).length===0){
+      var g=X.g[s.group_id]||{};
+      out.push({k:'late',t:'حصة مفتوحة بدون تسجيل',d:(g.course_name||'')+' — '+timeStr(s.starts_at)});
+    }
+  });
+  var past=D.sessions.filter(function(s){return new Date(s.ends_at)<new Date()}).slice(0,20);
+  var streak={};
+  past.forEach(function(s){
+    (X.roster[s.group_id]||[]).forEach(function(t){
+      var rec=(X.attByS[s.id]||[]).filter(function(x){return x.trainee_id===t.id})[0];
+      var absent=!rec||rec.status==='absent';
+      streak[t.id]=absent?(streak[t.id]||0)+1:0;
     });
+  });
+  Object.keys(streak).forEach(function(id){
+    if(streak[id]>=2) out.push({k:'bad',t:'غياب متكرر',d:((X.t[id]||{}).name||'')+' — '+streak[id]+' حصص متتالية'});
+  });
+  return out.slice(0,6);
+}
+function bars(rows){
+  if(!rows.length) return '<div class="empty">لا بيانات</div>';
+  var max=Math.max.apply(null,rows.map(function(r){return r.v}).concat([1]));
+  return rows.map(function(r){
+    return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px">'+
+      '<span>'+esc(r.k)+'</span><span class="num" dir="ltr">'+r.v+'%</span></div>'+
+      '<div style="height:9px;border-radius:999px;background:rgba(25,24,51,.08);overflow:hidden">'+
+      '<div style="height:100%;width:'+Math.max(3,Math.round(r.v/max*100))+'%;border-radius:999px;background:linear-gradient(90deg,#4F46E5,#6D66F0)"></div></div></div>';
+  }).join('');
+}
+function tableHTML(head,rows,empty){
+  return '<div class="table-wrap"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+
+    (rows.length?rows.join(''):'<tr><td colspan="'+head.length+'" class="empty">'+(empty||'لا توجد بيانات')+'</td></tr>')+'</tbody></table></div>';
+}
+function ownerView(profile,view){
+  $('#app').innerHTML='<div class="login-wrap"><div class="card glass" style="text-align:center"><div class="muted">جارٍ التحميل…</div></div></div>';
+  loadAll(profile).then(function(D){
+    var X=idx(D), ac=D.academy;
+    var today=D.sessions.filter(function(s){return sameCairoDay(s.starts_at,new Date())});
+    var exp=0,got=0;
+    today.forEach(function(s){
+      if(sessionState(s)==='upcoming') return;
+      exp+=(X.roster[s.group_id]||[]).length;
+      got+=(X.attByS[s.id]||[]).length;
+    });
+    var pct=exp?Math.round(got/exp*100):0;
+    var title='الرئيسية', body='';
+
+    if(view==='dashboard'){
+      var rows=today.map(function(s){
+        var g=X.g[s.group_id]||{}, b=X.b[g.branch_id]||{}, tr=X.p[g.trainer_id]||{};
+        var a=(X.attByS[s.id]||[]).length, size=(X.roster[s.group_id]||[]).length;
+        return '<tr><td class="name">'+esc(g.course_name||'—')+'</td>'+
+          '<td class="muted col-branch">'+esc(b.name||'—')+'</td>'+
+          '<td class="muted col-trainer">'+esc(tr.full_name||'—')+'</td>'+
+          '<td class="num" dir="ltr">'+timeStr(s.starts_at)+' – '+timeStr(s.ends_at)+'</td>'+
+          '<td><span class="pill '+sessionState(s)+'">'+STATE_AR[sessionState(s)]+'</span></td>'+
+          '<td class="num" dir="ltr">'+a+' / '+size+'</td></tr>';
+      });
+      var branchRows=D.branches.map(function(b){
+        var ids={};
+        D.groups.filter(function(g){return g.branch_id===b.id}).forEach(function(g){ids[g.id]=1});
+        var sz=0,pr=0;
+        today.forEach(function(s){
+          if(ids[s.group_id] && sessionState(s)!=='upcoming'){
+            sz+=(X.roster[s.group_id]||[]).length;
+            pr+=(X.attByS[s.id]||[]).filter(function(a){return a.status!=='absent'}).length;
+          }
+        });
+        return {k:b.name,v: sz?Math.round(pr/sz*100):0};
+      });
+      var al=alertList(D,X);
+      body='<div class="stats">'+
+          stat('الفروع',D.branches.length,'',ICON.branch)+
+          stat('المجموعات',D.groups.length,'',ICON.group)+
+          stat('المتدربين',D.trainees.length,'',ICON.people)+
+          stat('حضور اليوم',pct+'<small>%</small>','green',ICON.check)+
+        '</div>'+
+        '<div class="grid2">'+
+          '<div class="card glass"><div class="section-head"><h2>حصص اليوم</h2><span class="small muted num" dir="ltr">'+today.length+'</span></div>'+
+            tableHTML(['المجموعة','<span class="col-branch">الفرع</span>','<span class="col-trainer">المدرب</span>','الوقت','الحالة','الحضور'],rows,'لا توجد حصص اليوم')+
+          '</div>'+
+          '<div style="display:flex;flex-direction:column;gap:18px">'+
+            '<div class="card glass"><div class="section-head"><h2>مقارنة الفروع</h2></div>'+bars(branchRows)+'</div>'+
+            '<div class="card glass"><div class="section-head"><h2>التنبيهات</h2><span class="pill upcoming">'+al.length+'</span></div>'+
+              (al.length?al.map(function(a){
+                return '<div class="att-row" style="margin-bottom:8px"><div><b>'+esc(a.t)+'</b><div class="small muted">'+esc(a.d)+'</div></div><span class="pill '+(a.k==='bad'?'absent':'late')+'">'+(a.k==='bad'?'تنبيه':'متابعة')+'</span></div>';
+              }).join(''):'<div class="empty">لا توجد تنبيهات</div>')+
+            '</div>'+
+          '</div>'+
+        '</div>';
+    }
+
+    if(view==='branches'){
+      title='الفروع';
+      var rows=D.branches.map(function(b){
+        var gs=D.groups.filter(function(g){return g.branch_id===b.id});
+        var ids={}; gs.forEach(function(g){ids[g.id]=1});
+        var tr=D.trainees.filter(function(t){return ids[t.group_id]}).length;
+        var sz=0,pr=0;
+        D.sessions.forEach(function(s){
+          if(ids[s.group_id] && new Date(s.ends_at)<new Date()){
+            sz+=(X.roster[s.group_id]||[]).length;
+            pr+=(X.attByS[s.id]||[]).filter(function(a){return a.status!=='absent'}).length;
+          }
+        });
+        return '<tr><td class="name">'+esc(b.name)+'</td><td class="num" dir="ltr">'+gs.length+'</td><td class="num" dir="ltr">'+tr+'</td><td class="num" dir="ltr">'+(sz?Math.round(pr/sz*100):0)+'%</td></tr>';
+      });
+      body='<div class="card glass">'+tableHTML(['الفرع','المجموعات','المتدربين','حضور سابق'],rows)+'</div>';
+    }
+
+    if(view==='courses'){
+      title='الكورسات';
+      var names={};
+      D.groups.forEach(function(g){names[g.course_name]=(names[g.course_name]||0)+1});
+      var rows=Object.keys(names).map(function(n){
+        var gs=D.groups.filter(function(g){return g.course_name===n});
+        var tr=0; gs.forEach(function(g){tr+=(X.roster[g.id]||[]).length});
+        var bs=gs.map(function(g){return (X.b[g.branch_id]||{}).name}).filter(Boolean).join(' · ');
+        return '<tr><td class="name">'+esc(n)+'</td><td class="num" dir="ltr">'+gs.length+'</td><td class="num" dir="ltr">'+tr+'</td><td class="muted">'+esc(bs||'—')+'</td></tr>';
+      });
+      body='<div class="card glass">'+tableHTML(['الكورس','الدفعات','المتدربين','الفروع'],rows)+'</div>';
+    }
+
+    if(view==='batches'){
+      title='الدفعات';
+      var rows=D.groups.map(function(g){
+        var b=X.b[g.branch_id]||{}, tr=X.p[g.trainer_id]||{};
+        var sz=0,pr=0;
+        D.sessions.forEach(function(s){
+          if(s.group_id===g.id && new Date(s.ends_at)<new Date()){
+            sz+=(X.roster[g.id]||[]).length;
+            pr+=(X.attByS[s.id]||[]).filter(function(a){return a.status!=='absent'}).length;
+          }
+        });
+        return '<tr><td class="name">'+esc(g.course_name)+'</td><td class="muted">'+esc(b.name||'—')+'</td><td class="muted">'+esc(tr.full_name||'—')+'</td><td class="num" dir="ltr">'+((X.roster[g.id]||[]).length)+'</td><td class="muted">'+esc(g.schedule||'—')+'</td><td class="num" dir="ltr">'+(sz?Math.round(pr/sz*100):0)+'%</td></tr>';
+      });
+      body='<div class="card glass">'+tableHTML(['الدفعة','الفرع','المدرب','متدربين','الموعد','حضور'],rows)+'</div>';
+    }
+
+    if(view==='trainees'){
+      title='المتدربون';
+      var rows=D.trainees.map(function(t){
+        var g=X.g[t.group_id]||{};
+        return '<tr><td class="name">'+esc(t.name)+'</td><td class="num" dir="ltr">'+esc(t.code)+'</td><td class="muted">'+esc(g.course_name||'—')+'</td><td class="num muted" dir="ltr">'+esc(maskPhone(t.phone))+'</td></tr>';
+      });
+      body='<div class="card glass"><div class="section-head"><h2>المتدربون</h2><span class="small muted num" dir="ltr">'+D.trainees.length+'</span></div>'+tableHTML(['الاسم','الكود','الدفعة','الهاتف'],rows)+'</div>';
+    }
+
+    if(view==='trainers'){
+      title='المدربون';
+      var rows=D.staff.filter(function(p){return p.role==='trainer'||p.role==='owner'}).map(function(p){
+        var rate=(D.rates||[]).filter(function(r){return r.trainer_id===p.user_id})[0];
+        var gs=D.groups.filter(function(g){return g.trainer_id===p.user_id}).map(function(g){return g.course_name});
+        return '<tr><td class="name">'+esc(p.full_name||'—')+'</td><td class="muted">'+(p.role==='owner'?'مالك':'مدرب')+'</td><td class="muted">'+esc(gs.join(' · ')||'—')+'</td><td class="num" dir="ltr">'+(rate?(rate.rate+' '+(rate.mode==='hour'?'/ ساعة':'/ حصة')):'—')+'</td></tr>';
+      });
+      body='<div class="card glass">'+tableHTML(['الاسم','الدور','الدفعات','المستحق'],rows)+'</div>';
+    }
+
+    if(view==='attendance'){
+      title='الحضور';
+      var rows=D.sessions.slice(0,30).map(function(s){
+        var g=X.g[s.group_id]||{};
+        var a=(X.attByS[s.id]||[]), pr=a.filter(function(x){return x.status!=='absent'}).length, size=(X.roster[s.group_id]||[]).length;
+        return '<tr><td class="name">'+esc(g.course_name||'—')+'</td><td class="num" dir="ltr">'+shortDate(s.starts_at)+' '+timeStr(s.starts_at)+'</td><td><span class="pill '+sessionState(s)+'">'+STATE_AR[sessionState(s)]+'</span></td><td class="num" dir="ltr">'+pr+' / '+size+'</td><td class="num" dir="ltr">'+(size?Math.round(pr/size*100):0)+'%</td></tr>';
+      });
+      body='<div class="card glass">'+tableHTML(['الدفعة','الحصة','الحالة','حضور','النسبة'],rows)+'</div>';
+    }
+
+    if(view==='absences'){
+      title='سجل الغياب';
+      var past=D.sessions.filter(function(s){return new Date(s.ends_at)<new Date()}).slice(0,12);
+      var items=[];
+      past.forEach(function(s){
+        (X.roster[s.group_id]||[]).forEach(function(t){
+          var rec=(X.attByS[s.id]||[]).filter(function(x){return x.trainee_id===t.id})[0];
+          if(!rec||rec.status==='absent') items.push({t:t,s:s,g:X.g[s.group_id]||{}});
+        });
+      });
+      var rows=items.slice(0,40).map(function(i){
+        return '<tr><td class="name">'+esc(i.t.name)+'</td><td class="muted">'+esc(i.g.course_name||'—')+'</td><td class="num" dir="ltr">'+shortDate(i.s.starts_at)+' '+timeStr(i.s.starts_at)+'</td><td><span class="pill absent">غاب</span></td></tr>';
+      });
+      body='<div class="card glass"><div class="section-head"><h2>سجل الغياب</h2><span class="small muted num" dir="ltr">'+items.length+'</span></div>'+tableHTML(['المتدرب','الدفعة','الحصة','الحالة'],rows,'لا يوجد غياب مسجل')+'</div>';
+    }
+
+    if(view==='reports'){
+      title='التقارير';
+      var byGroup=D.groups.map(function(g){
+        var sz=0,pr=0;
+        D.sessions.forEach(function(s){
+          if(s.group_id===g.id && new Date(s.ends_at)<new Date()){
+            sz+=(X.roster[g.id]||[]).length;
+            pr+=(X.attByS[s.id]||[]).filter(function(a){return a.status!=='absent'}).length;
+          }
+        });
+        return {k:g.course_name,v: sz?Math.round(pr/sz*100):0};
+      });
+      var rows=D.trainees.map(function(t){
+        var g=X.g[t.group_id]||{}, sz=0,pr=0;
+        D.sessions.filter(function(s){return s.group_id===t.group_id && new Date(s.ends_at)<new Date()}).forEach(function(s){
+          sz++; var rec=(X.attByS[s.id]||[]).filter(function(x){return x.trainee_id===t.id})[0];
+          if(rec&&rec.status!=='absent') pr++;
+        });
+        return {n:t.name,v: sz?Math.round(pr/sz*100):0,g:g.course_name||''};
+      }).sort(function(a,b){return a.v-b.v});
+      body='<div class="grid2"><div class="card glass"><div class="section-head"><h2>حضور الدفعات</h2></div>'+bars(byGroup)+'</div>'+
+        '<div class="card glass"><div class="section-head"><h2>أقل المتدربين حضورًا</h2></div><div class="att-list" style="max-height:none">'+
+        (rows.length?rows.slice(0,8).map(function(r){
+          return '<div class="att-row"><div><b>'+esc(r.n)+'</b><div class="small muted">'+esc(r.g)+'</div></div><span class="pill '+(r.v>=75?'present':r.v>=50?'late':'absent')+'">'+r.v+'%</span></div>';
+        }).join(''):'<div class="empty">لا بيانات</div>')+'</div></div></div>';
+    }
+
+    if(view==='subscriptions'){
+      title='الاشتراكات';
+      body='<div class="card glass"><div class="section-head"><h2>الاشتراكات</h2><span class="pill upcoming">قريبًا</span></div>'+
+        '<div class="small muted" style="line-height:1.9">هنا هتظهر باقات الاشتراك لكل متدرب: النوع (شهري / 8 حصص / 12 حصة)، المدفوع والمتبقي، وتاريخ التجديد. الداتابيز فيها جدول مستحقات المدربين بس، فمحتاج أضيف جدول الاشتراكات قبل ما الشاشة دي تشتغل ببيانات حقيقية.</div></div>';
+    }
+
+    if(view==='settings'){
+      title='الإعدادات';
+      body='<div class="grid2"><div class="card glass"><div class="section-head"><h2>الأكاديمية</h2></div>'+
+        '<div class="kv" style="grid-template-columns:1fr 1fr">'+
+          '<div><div class="k">الاسم</div><div class="v">'+esc(ac.name||'—')+'</div></div>'+
+          '<div><div class="k">النوع</div><div class="v">'+(ac.is_demo?'نسخة تجريبية':'إنتاج')+'</div></div>'+
+          '<div><div class="k">الفروع</div><div class="v num" dir="ltr">'+D.branches.length+'</div></div>'+
+          '<div><div class="k">الدفعات</div><div class="v num" dir="ltr">'+D.groups.length+'</div></div>'+
+        '</div></div>'+
+        '<div class="card glass"><div class="section-head"><h2>ملاحظات</h2></div>'+
+          '<div class="small muted" style="line-height:1.9">النسخة الحالية تجريبية وبياناتها وهمية بالكامل. الحسابات الحقيقية للأكاديمية تُضاف لاحقًا مع صلاحيات المالك والمدرب ومدير الفرع. لا تُدخل بيانات متدربين حقيقية في النسخة التجريبية.</div>'+
+        '</div></div>';
+    }
+
+    shell(profile,view,title,ac.name||'الأكاديمية',body,ac);
   });
 }
 function stat(k,v,cls,icon){
@@ -469,112 +686,175 @@ function stat(k,v,cls,icon){
 /* ---------- trainer ---------- */
 function renderTrainer(profile){
   $('#app').innerHTML='<div class="login-wrap"><div class="card glass" style="text-align:center"><div class="muted">جارٍ تحميل شاشة المدرب…</div></div></div>';
-  loadAcademy(profile.academy_id).then(function(ac){
-    Promise.all([
-      sb.from('groups').select('id,course_name,branch_id,schedule,trainer_id'),
-      sb.from('trainees').select('id,name,code,group_id'),
-      sb.from('sessions').select('id,group_id,starts_at,ends_at').order('starts_at',{ascending:false}).limit(60)
-    ]).then(function(res){
-      var groups=res[0].data||[], trainees=res[1].data||[], sessions=res[2].data||[];
-      var g=groups[0];
-      if(!g){
-        shell(profile,'scan','تسجيل الحضور','لا توجد مجموعة مسندة لهذا الحساب',
-          '<div class="card glass"><div class="empty">لا توجد مجموعة مسندة لهذا الحساب بعد.</div></div>',ac);
-        return;
-      }
-      var roster=trainees.filter(function(t){return t.group_id===g.id});
-      var todaySessions=sessions.filter(function(s){return s.group_id===g.id && sameCairoDay(s.starts_at,new Date())});
-      var live=null;
-      for(var i=0;i<todaySessions.length;i++){ if(sessionState(todaySessions[i])==='open'){live=todaySessions[i];break} }
-      var session=live||todaySessions[0]||null;
-      paintTrainer(profile,ac,g,roster,session,live);
-    });
-  });
-}
-function paintTrainer(profile,ac,g,roster,session,live){
-  var acName=ac.name||'';
-  var st = session? sessionState(session) : 'none';
-  var head = '<div class="card glass" style="margin-bottom:18px"><div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">'+
-      '<div><h2>'+esc(g.course_name)+'</h2><div class="small muted">'+esc(g.schedule||'')+' · '+roster.length+' متدرب</div></div>'+
-      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">'+
-        (session
-          ? '<div style="text-align:left"><span class="pill '+st+'">'+STATE_AR[st]+'</span>'+
-            '<div class="small muted num" dir="ltr" style="margin-top:6px">'+timeStr(session.starts_at)+' – '+timeStr(session.ends_at)+'</div></div>'
-          : '<div class="small muted">لا توجد حصة اليوم</div>')+
-        (ac.is_demo && st!=='open' ? '<button class="btn primary sm" id="btnOpenSession">فتح حصة الآن (تجريبي)</button>' : '')+
-      '</div>'+
-    '</div></div>';
+  loadAll(profile).then(function(D){
+    var X=idx(D), ac=D.academy;
+    var groups=D.groups.filter(function(g){return g.trainer_id===profile.user_id});
+    if(!groups.length) groups=D.groups.slice(0,1);
+    var g=groups[0];
+    if(!g){
+      shell(profile,'scan','تسجيل الحضور','لا توجد دفعة مسندة لهذا الحساب','<div class="card glass"><div class="empty">لا توجد دفعة مسندة لهذا الحساب بعد.</div></div>',ac);
+      return;
+    }
+    var roster=X.roster[g.id]||[];
+    var today=D.sessions.filter(function(s){return s.group_id===g.id && sameCairoDay(s.starts_at,new Date())});
+    var live=null;
+    for(var i=0;i<today.length;i++){ if(sessionState(today[i])==='open'){ live=today[i]; break; } }
+    var session=live||today[0]||null;
+    var sessionId=live?live.id:(session?session.id:null);
+    var upcoming=D.sessions.filter(function(s){return s.group_id===g.id && new Date(s.starts_at)>new Date()}).sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)}).slice(0,3);
+    var past=D.sessions.filter(function(s){return s.group_id===g.id && new Date(s.ends_at)<new Date()}).slice(0,5);
 
-  var body = head +
-    '<div class="trainer-grid">'+
-      '<div class="scan-panel">'+
-        '<h2>تسجيل الحضور</h2>'+
-        '<div class="small" style="color:#A7A4C6">أدخل كود المتدرب أو امسح كود الـQR</div>'+
-        '<div class="frame"><div class="big">'+ICON.scan+'</div><div class="big" style="margin-top:6px">ماسح الـQR يظهر هنا في الشاشة الكاملة</div></div>'+
-        '<form id="scanForm">'+
-          '<input id="code" placeholder="BSM-T-1001" autocomplete="off" style="margin-bottom:10px">'+
-          '<button class="btn primary block" type="submit" id="btnMark" '+(live?'':'disabled style="opacity:.5"')+'>تسجيل الحضور</button>'+
-        '</form>'+
-        '<div class="small" style="color:#8C89B0;margin-top:12px">'+(live?'يُحسب التأخير تلقائيًا بعد 15 دقيقة من بداية الحصة.':'التسجيل يفتح من ساعة قبل بداية الحصة وحتى نهايتها — افتح حصة تجريبية للتجربة الآن.')+'</div>'+
-      '</div>'+
-      '<div class="card glass"><div class="section-head"><h2>حضور الحصة</h2><span class="small muted num" id="attCount">0 / '+roster.length+'</span></div>'+
-        '<div class="att-list" id="attList"><div class="empty">لا يوجد تسجيل بعد</div></div>'+
-      '</div>'+
-    '</div>';
+    var batches = today.length? today.map(function(s){
+      var a=(X.attByS[s.id]||[]);
+      return '<div class="att-row"><div><b>'+esc(g.course_name)+'</b><div class="small muted num" dir="ltr">'+timeStr(s.starts_at)+' – '+timeStr(s.ends_at)+'</div></div>'+
+        '<div style="display:flex;gap:8px;align-items:center"><span class="pill '+sessionState(s)+'">'+STATE_AR[sessionState(s)]+'</span><span class="small muted num" dir="ltr">'+a.length+'/'+roster.length+'</span></div></div>';
+    }).join('') : '<div class="empty">لا دفعات اليوم</div>';
 
-  shell(profile,'scan','تسجيل الحضور',acName+' · '+g.course_name,body,ac);
+    var up = upcoming.length? upcoming.map(function(s){
+      return '<div class="att-row"><div><b>'+esc(dateStr(s.starts_at))+'</b><div class="small muted num" dir="ltr">'+timeStr(s.starts_at)+'</div></div><span class="pill upcoming">قادمة</span></div>';
+    }).join('') : '<div class="empty">لا محاضرات قادمة</div>';
 
-  if($('#btnOpenSession')){
-    $('#btnOpenSession').addEventListener('click',function(){
-      var b=this; b.textContent='جارٍ الفتح…'; b.disabled=true;
-      sb.rpc('demo_start_session',{p_group:g.id}).then(function(r){
-        if(r.error){ b.textContent='فتح حصة تجريبية الآن'; b.disabled=false; toast('تعذّر فتح الحصة: '+r.error.message,'bad'); return; }
-        toast('تم فتح حصة الآن — يمكنك تسجيل الحضور','ok'); render();
+    var abs=[];
+    past.forEach(function(s){
+      roster.forEach(function(t){
+        var rec=(X.attByS[s.id]||[]).filter(function(x){return x.trainee_id===t.id})[0];
+        if(!rec||rec.status==='absent') abs.push({t:t,s:s});
       });
     });
-  }
+    var absHTML = abs.length? abs.slice(0,10).map(function(i){
+      return '<div class="att-row"><div><b>'+esc(i.t.name)+'</b><div class="small muted num" dir="ltr">'+shortDate(i.s.starts_at)+'</div></div><span class="pill absent">غاب</span></div>';
+    }).join('') : '<div class="empty">لا يوجد غياب</div>';
 
-  var sessionId = live? live.id : (session? session.id : null);
-  function refreshAttendance(){
-    if(!sessionId) return;
-    sb.from('attendance').select('trainee_id,status,scanned_at').eq('session_id',sessionId).then(function(r){
-      var rows=r.data||[];
-      var byId={}; roster.forEach(function(t){byId[t.id]=t});
-      var list=$('#attList'); if(!list) return;
-      $('#attCount').textContent=rows.length+' / '+roster.length;
-      if(!rows.length){ list.innerHTML='<div class="empty">لا يوجد تسجيل بعد</div>'; return; }
-      rows.sort(function(a,b){return new Date(b.scanned_at)-new Date(a.scanned_at)});
-      list.innerHTML=rows.map(function(a){
-        var t=byId[a.trainee_id]||{name:'—'};
-        return '<div class="att-row"><div><b>'+esc(t.name)+'</b> <span class="small muted num">'+esc(t.code||'')+'</span></div>'+
-          '<div style="display:flex;align-items:center;gap:10px"><span class="t">'+timeStr(a.scanned_at)+'</span>'+
-          '<span class="pill '+(a.status==='present'?'present':a.status==='late'?'late':'absent')+'">'+(a.status==='present'?'حضر':a.status==='late'?'تأخر':'غاب')+'</span></div></div>';
-      }).join('');
-    });
-  }
-  refreshAttendance();
+    var body =
+      '<div class="card glass" style="margin-bottom:16px"><div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">'+
+        '<div><h2>'+esc(g.course_name)+'</h2><div class="small muted">'+esc(g.schedule||'')+' · '+roster.length+' متدرب</div></div>'+
+        '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">'+
+          (session?'<div style="text-align:left"><span class="pill '+sessionState(session)+'">'+STATE_AR[sessionState(session)]+'</span>'+
+            '<div class="small muted num" dir="ltr" style="margin-top:6px">'+timeStr(session.starts_at)+' – '+timeStr(session.ends_at)+'</div></div>':'')+
+          (ac.is_demo && sessionState(session)!=='open'?'<button class="btn primary sm" id="btnOpenSession">فتح حصة الآن (تجريبي)</button>':'')+
+        '</div></div></div>'+
+      '<div class="trainer-grid">'+
+        '<div class="scan-panel">'+
+          '<h2>تسجيل الحضور</h2>'+
+          '<form id="scanForm" style="margin-top:14px">'+
+            '<input id="code" placeholder="كود المتدرب — BSM-T-1001" autocomplete="off" dir="ltr" style="margin-bottom:10px;font-size:17px;padding:15px">'+
+            '<button class="btn primary block" type="submit" id="btnMark" style="padding:15px" '+(live?'':'disabled style="opacity:.5;padding:15px"')+'>تسجيل الحضور</button>'+
+          '</form>'+
+          '<div class="small" style="color:#8C89B0;margin-top:10px">'+(live?'يُحسب التأخير تلقائيًا بعد 15 دقيقة من بداية الحصة.':'التسجيل يفتح من ساعة قبل بداية الحصة وحتى نهايتها.')+'</div>'+
+          '<button class="btn block" id="btnScan" style="margin-top:16px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);padding:14px">'+ICON.scan+' مسح كود QR بالكاميرا</button>'+
+          '<div style="border-top:1px solid rgba(255,255,255,.12);margin:16px 0 12px"></div>'+
+          '<div class="small" style="color:#A7A4C6;margin-bottom:8px">تسجيل يدوي</div>'+
+          '<select id="manualSel" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:14px;width:100%;padding:12px;border-radius:12px">'+
+            roster.map(function(t){return '<option value="'+esc(t.code)+'">'+esc(t.name)+' — '+esc(t.code)+'</option>'}).join('')+
+          '</select>'+
+          '<button class="btn block" id="btnManual" style="margin-top:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)">تسجيل المتدرب المحدد</button>'+
+        '</div>'+
+        '<div style="display:flex;flex-direction:column;gap:16px">'+
+          '<div class="card glass"><div class="section-head"><h2>كشف الحضور</h2><span class="small muted num" dir="ltr" id="attCount">0 / '+roster.length+'</span></div>'+
+            '<div class="att-list" id="attList"><div class="empty">لا يوجد تسجيل بعد</div></div></div>'+
+          '<div class="card glass"><div class="section-head"><h2>دفعاتي اليوم</h2></div><div class="att-list" style="max-height:none">'+batches+'</div></div>'+
+          '<div class="card glass"><div class="section-head"><h2>المحاضرات القادمة</h2></div><div class="att-list" style="max-height:none">'+up+'</div></div>'+
+          '<div class="card glass"><div class="section-head"><h2>سجل الغياب</h2></div><div class="att-list" style="max-height:220px">'+absHTML+'</div></div>'+
+        '</div>'+
+      '</div>';
 
-  $('#scanForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var code=$('#code').value.trim().toUpperCase();
-    if(!code) return;
-    if(!sessionId){ toast('لا توجد حصة مفتوحة الآن','bad'); return; }
-    var b=$('#btnMark'); b.textContent='جارٍ التسجيل…'; b.disabled=true;
-    sb.rpc('mark_attendance',{p_session:sessionId,p_trainee_code:code,p_method:'code'}).then(function(r){
-      b.textContent='تسجيل الحضور'; b.disabled=false;
-      if(r.error){ toast(arRpc(r.error.message),'bad'); return; }
-      var d=r.data||{};
-      toast((d.already?'مسجّل بالفعل: ':'تم التسجيل: ')+(d.name||code)+(d.status?(d.status==='late'?' — تأخر':' — حضر'):''), d.already?'':'ok');
-      $('#code').value=''; refreshAttendance();
+    shell(profile,'scan','تسجيل الحضور',(ac.name||'')+' · '+g.course_name,body,ac);
+
+    if($('#btnOpenSession')) $('#btnOpenSession').addEventListener('click',function(){
+      var b=this; b.textContent='جارٍ الفتح…'; b.disabled=true;
+      sb.rpc('demo_start_session',{p_group:g.id}).then(function(r){
+        if(r.error){ b.disabled=false; b.textContent='فتح حصة الآن (تجريبي)'; toast('تعذّر فتح الحصة: '+r.error.message,'bad'); return; }
+        window.__CACHE=null; toast('تم فتح حصة الآن','ok'); render();
+      });
     });
+
+    function refresh(){
+      if(!sessionId) return;
+      sb.from('attendance').select('trainee_id,status,scanned_at').eq('session_id',sessionId).then(function(r){
+        var rows=r.data||[], byId={};
+        roster.forEach(function(t){byId[t.id]=t});
+        var list=$('#attList'); if(!list) return;
+        $('#attCount').textContent=rows.length+' / '+roster.length;
+        if(!rows.length){ list.innerHTML='<div class="empty">لا يوجد تسجيل بعد</div>'; return; }
+        rows.sort(function(a,b){return new Date(b.scanned_at)-new Date(a.scanned_at)});
+        list.innerHTML=rows.map(function(a){
+          var t=byId[a.trainee_id]||{name:'—'};
+          return '<div class="att-row"><div><b>'+esc(t.name)+'</b> <span class="small muted num" dir="ltr">'+esc(t.code||'')+'</span></div>'+
+            '<div style="display:flex;align-items:center;gap:10px"><span class="t" dir="ltr">'+timeStr(a.scanned_at)+'</span>'+
+            '<span class="pill '+(a.status==='present'?'present':a.status==='late'?'late':'absent')+'">'+(a.status==='present'?'حضر':a.status==='late'?'تأخر':'غاب')+'</span></div></div>';
+        }).join('');
+      });
+    }
+    refresh();
+
+    function mark(code,btn){
+      if(!code) return;
+      if(!sessionId){ toast('لا توجد حصة مفتوحة الآن','bad'); return; }
+      if(btn) btn.disabled=true;
+      sb.rpc('mark_attendance',{p_session:sessionId,p_trainee_code:code,p_method:'code'}).then(function(r){
+        if(btn) btn.disabled=false;
+        if(r.error){ toast(arRpc(r.error.message),'bad'); return; }
+        var d=r.data||{};
+        toast((d.already?'مسجّل بالفعل: ':'تم التسجيل: ')+(d.name||code)+(d.status?(d.status==='late'?' — تأخر':' — حضر'):''), d.already?'':'ok');
+        refresh();
+      });
+    }
+    $('#scanForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var code=$('#code').value.trim().toUpperCase();
+      $('#code').value='';
+      mark(code,$('#btnMark'));
+    });
+    $('#btnManual').addEventListener('click',function(){ mark($('#manualSel').value.trim().toUpperCase(),this) });
+    $('#btnScan').addEventListener('click',function(){ openScanner(mark) });
   });
 }
 function arRpc(m){
-  if(/trainee not in this group/i.test(m)) return 'الكود لا يخص متدربًا في هذه المجموعة.';
+  if(/trainee not in this group/i.test(m)) return 'الكود لا يخص متدربًا في هذه الدفعة.';
   if(/session closed/i.test(m)) return 'الحصة مغلقة للتسجيل حاليًا.';
   if(/not allowed/i.test(m)) return 'غير مسموح لك بالتسجيل في هذه الحصة.';
   if(/unknown session/i.test(m)) return 'الحصة غير موجودة.';
   return m;
+}
+function openScanner(onCode){
+  var ov=document.createElement('div');
+  ov.id='scanOverlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 50% 15%,#1E1B4B 0%,#0B0A1A 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;color:#fff';
+  ov.innerHTML='<div style="font-size:17px;font-weight:800">امسح كود المتدرب</div>'+
+    '<div id="qrReader" style="width:min(90vw,360px);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)"></div>'+
+    '<div id="scanMsg" style="font-size:13.5px;color:#B9B6D6;text-align:center;max-width:320px">وجّه الكاميرا نحو كود الـQR</div>'+
+    '<button class="btn" id="scanClose" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)">إغلاق</button>';
+  document.body.appendChild(ov);
+  var sc=null;
+  function done(){
+    if(sc){ try{ sc.stop().then(function(){try{sc.clear()}catch(e){}}).catch(function(){}) }catch(e){} sc=null; }
+    var o=document.getElementById('scanOverlay'); if(o) o.remove();
+  }
+  $('#scanClose').addEventListener('click',done);
+  function loadLib(){
+    return new Promise(function(res,rej){
+      if(window.Html5Qrcode) return res();
+      var s=document.createElement('script');
+      s.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+      s.onload=function(){res()}; s.onerror=function(){rej(new Error('load'))};
+      document.head.appendChild(s);
+    });
+  }
+  loadLib().then(function(){
+    sc=new window.Html5Qrcode('qrReader',{verbose:false});
+    return sc.start({facingMode:'environment'},{fps:10,qrbox:{width:220,height:220}},function(text){
+      var code=(text||'').trim().toUpperCase();
+      var m=code.match(/BSM-T-\d+/);
+      if(m) code=m[0];
+      var msg=$('#scanMsg');
+      if(msg){ msg.style.color='#34D399'; msg.textContent='تم قراءة الكود: '+code }
+      done();
+      onCode(code,null);
+    },function(){});
+  }).catch(function(){
+    var msg=$('#scanMsg');
+    if(msg) msg.textContent='الكاميرا غير متاحة على هذا الجهاز — استخدم إدخال الكود.';
+  });
 }
 
 /* ---------- parent portal ---------- */
@@ -638,7 +918,8 @@ function render(){
       if(!p){ sb.auth.signOut().then(function(){ renderLogin('هذا الحساب لا يملك ملف مستخدم داخل الأكاديمية.'); }); return; }
       if(p.role==='trainer'){ renderTrainer(p); return; }
       if(path==='scan'){ renderTrainer(p); return; }
-      renderDashboard(p);
+      var known=['dashboard','branches','courses','batches','trainees','trainers','attendance','absences','reports','subscriptions','settings'];
+      ownerView(p, known.indexOf(path)>=0? path : 'dashboard');
     });
   });
 }
