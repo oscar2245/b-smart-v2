@@ -210,7 +210,9 @@ td.name{font-weight:700}
   .stat{padding:15px 16px}
   .stat .v{font-size:25px}
   .card{padding:18px}
-  table{min-width:560px}
+  table{min-width:0}
+  .col-branch,.col-trainer{display:none}
+  .nav a{font-size:13px;padding:9px 11px;white-space:nowrap}
   .login-card{padding:24px 20px}
   #demoBadge{font-size:11px;padding:6px 11px}
 }
@@ -424,8 +426,8 @@ function renderDashboard(profile){
           var st=sessionState(s), c=(attByS[s.id]||[]).length, size=byGroup[s.group_id]||0;
           return '<tr>'+
             '<td class="name">'+esc(g.course_name||'—')+'</td>'+
-            '<td class="muted">'+esc(b.name||'—')+'</td>'+
-            '<td class="muted">'+esc(tr.full_name||'—')+'</td>'+
+            '<td class="muted col-branch">'+esc(b.name||'—')+'</td>'+
+            '<td class="muted col-trainer">'+esc(tr.full_name||'—')+'</td>'+
             '<td class="num" dir="ltr">'+timeStr(s.starts_at)+' – '+timeStr(s.ends_at)+'</td>'+
             '<td><span class="pill '+st+'">'+STATE_AR[st]+'</span></td>'+
             '<td class="num" dir="ltr">'+c+' / '+size+'</td>'+
@@ -449,7 +451,7 @@ function renderDashboard(profile){
           '</div>'+
           '<div class="grid2">'+
             '<div class="card glass"><div class="section-head"><h2>حصص اليوم</h2><span class="small muted num">'+todaySessions.length+' حصة</span></div>'+
-              '<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th>الفرع</th><th>المدرب</th><th>الوقت</th><th>الحالة</th><th>الحضور</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+              '<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th class="col-branch">الفرع</th><th class="col-trainer">المدرب</th><th>الوقت</th><th>الحالة</th><th>الحضور</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
             '</div>'+
             '<div class="card glass"><div class="section-head"><h2>الفروع</h2></div><div class="att-list" style="max-height:none">'+(branchCards||'<div class="empty">لا توجد فروع</div>')+'</div>'+
               '<div class="small muted" style="margin-top:14px">الحضور يُسجّل عبر كود المتدرب أو QR، وغياب الحصص المنتهية يُحسب تلقائيًا.</div>'+
